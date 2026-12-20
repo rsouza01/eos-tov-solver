@@ -66,3 +66,4 @@ tasks:
     desc: "Run the polytrope example"
     cmds:
       - "{{.PY}} ./examples/polytrope_sequence.py"
+      - "{{.PY}} ./examples/mass_radius_plot.py"
