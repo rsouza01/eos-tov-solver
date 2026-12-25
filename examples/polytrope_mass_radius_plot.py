@@ -14,6 +14,7 @@ the maximum mass.
 import matplotlib.pyplot as plt
 import numpy as np
 
+from eos_tov_solver.tov import M_SUN_KM
 from eos_tov_solver import polytrope, solve_tov
 
 GAMMA = 2.0
@@ -27,6 +28,7 @@ TEXT_SECONDARY = "#666666"
 
 CENTRAL_PRESSURES = np.logspace(0.5, 3.6, 70)
 
+VERBOSE=False
 
 def sequence(kappa):
     """Radii and masses for one equation of state, over central pressure."""
@@ -34,6 +36,10 @@ def sequence(kappa):
     for p_c in CENTRAL_PRESSURES:
         try:
             radius, mass = solve_tov(lambda p: polytrope(p, kappa, GAMMA), p_c)
+            compactness = 2.0 * mass * M_SUN_KM / radius
+            if VERBOSE:
+                print(f"{p_c:13.1f} {radius:10.3f} {mass:11.4f} {compactness:11.4f}")
+
         except RuntimeError:
             continue
         radii.append(radius)

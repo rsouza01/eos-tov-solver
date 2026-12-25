@@ -26,7 +26,7 @@ tasks:
     deps: [venv]
     cmds:
       - "{{.PY}} -m pip install --upgrade pip"
-      - "{{.PY}} -m pip install -e '.[dev]'"
+      - "{{.PY}} -m pip install -e '.[dev,plot]'"
 
   fmt:
     desc: "Format the code"
@@ -65,5 +65,5 @@ tasks:
   run-polytrope:
     desc: "Run the polytrope example"
     cmds:
-      - "{{.PY}} ./examples/polytrope_sequence.py"
-      - "{{.PY}} ./examples/mass_radius_plot.py"
+      # - "{{.PY}} ./examples/polytrope_sequence.py"
+      - "{{.PY}} ./examples/polytrope_mass_radius_plot.py"

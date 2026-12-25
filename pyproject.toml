@@ -15,3 +15,9 @@ plot = ["matplotlib"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.pyright]
+extraPaths = ["examples"]
+
+[tool.pylint.main]
+init-hook = "import sys; sys.path.append('examples')"
